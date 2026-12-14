@@ -59,13 +59,13 @@ fn event_type_name(event_type: &EventType) -> &'static str {
     }
 }
 
-// https://github.com/rustdesk/rustdesk/issues/16227
+// https://github.com/BiltekDesk/biltekdesk/issues/16227
 #[allow(non_upper_case_globals)]
 fn normalize_text_key_event(event: CGEvent, keycode: CGKeyCode) -> CGEvent {
     // Clear only NumericPad on text-key down/up; preserve the keycode and all other bits.
     // No OS/layout/dead-key checks or character inspection: ordinary text keys count too.
     //
-    // In RustDesk's Map path, the sender supplies the key position and down/up; Quartz sets
+    // In BiltekDesk's Map path, the sender supplies the key position and down/up; Quartz sets
     // NumericPad on macOS. It identifies keypad events, including key-up, not Windows Num Lock.
     // On macOS 27, keypad 0 down/up left NumericPad in CombinedSessionState, and
     // CGEventCreateKeyboardEvent inherited it for the Spanish acute dead key. This retention
@@ -100,7 +100,7 @@ fn normalize_text_key_event(event: CGEvent, keycode: CGKeyCode) -> CGEvent {
 #[allow(non_upper_case_globals)]
 fn workaround_fn(event: CGEvent, keycode: CGKeyCode) -> CGEvent {
     match keycode {
-        // https://github.com/rustdesk/rustdesk/issues/10126
+        // https://github.com/BiltekDesk/biltekdesk/issues/10126
         // https://stackoverflow.com/questions/74938870/sticky-fn-after-home-is-simulated-programmatically-macos
         // `kVK_F20` does not stick `CGEventFlags::CGEventFlagSecondaryFn`
         kVK_F1 | kVK_F2 | kVK_F3 | kVK_F4 | kVK_F5 | kVK_F6 | kVK_F7 | kVK_F8 | kVK_F9

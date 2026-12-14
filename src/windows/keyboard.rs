@@ -130,7 +130,7 @@ impl Keyboard {
         // GetKeyState should be called before GetKeyboardState.
         // https://stackoverflow.com/questions/45719020/winapi-getkeyboardstate-behavior-modified-by-getkeystate-when-application-is-out
         // But this causing accents errors. Typing ö turns out ô.
-        // https://github.com/rustdesk/rustdesk/issues/2670
+        // https://github.com/BiltekDesk/biltekdesk/issues/2670
         let _shift = GetKeyState(VK_SHIFT);
         let current_window_thread_id = GetWindowThreadProcessId(GetForegroundWindow(), null_mut());
         let thread_id = GetCurrentThreadId();
@@ -223,7 +223,7 @@ impl Keyboard {
         let mut buff = [0_u16; BUF_LEN as usize];
         let buff_ptr = buff.as_mut_ptr();
         let layout = GetKeyboardLayout(current_window_thread_id);
-        // https://github.com/rustdesk/rustdesk/issues/2670
+        // https://github.com/BiltekDesk/biltekdesk/issues/2670
         // https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-tounicodeex
         // For Portuguese (Brazil) layout,
         // Shift + [ returns -1. (`)
